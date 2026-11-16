@@ -1,0 +1,3 @@
+- insert:
+    - id: markdown-translation
+      name: '@dsh-plugin/dsh-markdown-translation'

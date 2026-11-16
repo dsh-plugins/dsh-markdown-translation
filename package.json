@@ -1,0 +1,95 @@
+{
+  "name": "@dsh-plugin/dsh-markdown-translation",
+  "version": "0.1.0",
+  "description": "保护思考翻译的 Markdown 格式，支持流式翻译及辅助模型选择。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dsh-plugins/dsh-markdown-translation.git"
+  },
+  "homepage": "https://github.com/dsh-plugins/dsh-markdown-translation#readme",
+  "bugs": {
+    "url": "https://github.com/dsh-plugins/dsh-markdown-translation/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "dsh-bundle",
+    "markdown",
+    "translation"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs",
+    "THIRD_PARTY_NOTICES.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@dsh-plugin/dsh-loader"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-alpha.2 <0.2.3-0"
+  },
+  "peerDependencies": {
+    "@dsh-plugin/dsh-loader": "^2.0.0-dev.43799314028"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-math": "^3.0.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "micromark-extension-math": "^3.1.0"
+  },
+  "devDependencies": {
+    "@dsh-plugin/dsh-loader": "2.0.0-dev.43799314028",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.13.3",
+    "@types/react": "^18.3.31",
+    "playwright-core": "^1.65.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsdown": "^0.22.14",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && tsdown --config tsdown.config.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run typecheck && npm run build && node scripts/license-notices.mjs"
+  },
+  "license": "MIT"
+}

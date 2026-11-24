@@ -19,7 +19,7 @@ const dshRequire = createRequire(join(dshRoot, 'package.json'));
 const version = dshRequire('./package.json').version;
 const baseline = process.argv.includes('--baseline');
 const officialOnly = process.argv.includes('--official-only');
-const home = join(root, '.cache', `runtime-${version}-${Date.now()}`);
+const home = join(resolve(process.env.DSH_TEST_ROOT ?? join(root, '.cache')), `runtime-${version}-${Date.now()}`);
 const profile = join(home, 'profiles/web');
 const workspace = join(home, 'workspace');
 await mkdir(profile, { recursive: true });
@@ -84,7 +84,7 @@ const bundles = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', official,
 await writeFile(join(profile, 'package.json'), JSON.stringify({ name: 'markdown-translation-verification', private: true, dsh: { profile: { bundles, patchReload: 'startup' } } }, null, 2));
 await link(dshRoot, join(profile, 'node_modules/@deepseek-ai/dsh'));
 for (const name of bundles.filter(name => name.startsWith('@deepseek-ai/'))) { await link(dirname(dshRequire.resolve(name + '/package.json')), join(profile, 'node_modules', name)); }
-await link(join(root, 'node_modules/@dsh-plugin/dsh-loader'), join(profile, 'node_modules/@dsh-plugin/dsh-loader'));
+await link(process.env.DSH_TEST_LOADER ?? join(root, 'node_modules/@dsh-plugin/dsh-loader'), join(profile, 'node_modules/@dsh-plugin/dsh-loader'));
 await link(process.env.DSH_TEST_PLUGIN ?? root, join(profile, 'node_modules', own));
 await link(resolve(root, '../dsh-auxiliary'), join(profile, 'node_modules/@dsh-plugin/dsh-auxiliary'));
 await writeFile(join(profile, 'cordis.patch.yml'), JSON.stringify([

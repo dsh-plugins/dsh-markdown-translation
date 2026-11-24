@@ -57,15 +57,18 @@
       "platform": "web",
       "inject": [
         "@dsh-plugin/dsh-loader"
+      ],
+      "external": [
+        "@dsh-plugin/dsh-loader/client"
       ]
     }
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-alpha.2 <0.2.3-0"
+    "dsh": ">=0.2.2-alpha.3 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0"
   },
   "peerDependencies": {
-    "@dsh-plugin/dsh-loader": "^2.0.0-dev.43799314028"
+    "@dsh-plugin/dsh-loader": "^2.0.0-dev.45328381034"
   },
   "dependencies": {
     "mdast-util-from-markdown": "^2.0.3",
@@ -75,7 +78,7 @@
     "micromark-extension-math": "^3.1.0"
   },
   "devDependencies": {
-    "@dsh-plugin/dsh-loader": "2.0.0-dev.43799314028",
+    "@dsh-plugin/dsh-loader": "2.0.0-dev.45328381034",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24.13.3",
     "@types/react": "^18.3.31",

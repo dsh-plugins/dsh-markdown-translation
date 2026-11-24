@@ -2,7 +2,7 @@
   <img src="icon.svg" width="80" height="80" alt="思考翻译格式增强">
   <h1>DSH Markdown Translation</h1>
   <p><strong>保护思考翻译的 Markdown 格式，按稳定短句增量显示译文。</strong></p>
-  <p>本地版本 0.1.0 · DSH 0.2.2 · dsh-loader 2.0</p>
+  <p>支持 DSH 0.2.3-alpha.2 · 使用 dsh-loader 2.0</p>
 </div>
 
 `@dsh-plugin/dsh-markdown-translation` 增强官方思考翻译，保留行内代码、链接、公式及 Markdown 结构，并沿用官方语言设置和 `dsh-auxiliary` 的模型选择。
@@ -23,15 +23,15 @@
 
 ## 安装
 
-本地安装包为 `dsh-plugin-dsh-markdown-translation-0.1.0.tgz`。在目标 DSH 0.2.2 安装环境的终端中，先启用官方思考翻译并安装 loader，再从安装包所在目录执行：
+在 DSH `0.2.3-alpha.2` 中先启用官方思考翻译，再安装 loader 和本插件的开发版：
 
 ```sh
-dsh plugin --profile web add "@dsh-plugin/dsh-loader@2.0.0-dev.43799314028"
-dsh plugin --profile web add "@deepseek-ai/dsh-experimental-cot-translation-bundle@0.2.2-rc.3"
-dsh plugin --profile web add "./dsh-plugin-dsh-markdown-translation-0.1.0.tgz"
+dsh plugin --profile web add "@dsh-plugin/dsh-loader@next"
+dsh plugin --profile web add "@deepseek-ai/dsh-experimental-cot-translation-bundle@0.2.3-alpha.2"
+dsh plugin --profile web add "@dsh-plugin/dsh-markdown-translation@next"
 ```
 
-上述官方包版本对应主要验收环境 `0.2.2-rc.3`；使用其他 0.2.2 预览版本时，官方包版本须与宿主一致。将 `web` 换成目标 profile。桌面启动器也可在对应环境的插件管理中选择本地 `.tgz` 文件。
+官方思考翻译包版本须与宿主一致。将 `web` 换成目标配置档名称。
 
 打开对话中的思考区即可看到译文，点击“查看原文”切换。官方翻译未启用时，增强组件等待官方条目注册。
 
@@ -69,7 +69,7 @@ node scripts/verify-package.mjs "<已安装 DSH 的 package.json 绝对路径>"
 
 验证记录见 [docs/verification.md](docs/verification.md)。源码采用 MIT 许可证，客户端打包依赖的许可证见 `THIRD_PARTY_NOTICES.txt`。
 
-真实宿主验收通过 `0.2.2-alpha.3`、`rc.1`、`rc.2` 和 `rc.3`。`alpha.2` 的原生会话创建错误阻断了验收，主要使用环境为 `0.2.2-rc.3`。
+真实宿主已验证 `0.2.3-alpha.2` 的增量翻译、辅助模型切换、官方组件恢复和页面刷新。此前已验证 `0.2.2-alpha.3` 及 `0.2.2-rc.1` 至 `0.2.2-rc.3`。
 
 ## CI 与 npm 发布
 

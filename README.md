@@ -2,7 +2,7 @@
   <img src="icon.svg" width="80" height="80" alt="思考翻译格式增强">
   <h1>DSH Markdown Translation</h1>
   <p><strong>保护思考翻译的 Markdown 格式，按稳定短句增量显示译文。</strong></p>
-  <p>支持 DSH 0.2.3-alpha.2 · 使用 dsh-loader 2.0</p>
+  <p>支持 DSH 0.2.2-alpha.3 起的 0.2.2 系列及 0.2.3-alpha.2 · 使用 dsh-loader 2.0</p>
 </div>
 
 `@dsh-plugin/dsh-markdown-translation` 增强官方思考翻译，保留行内代码、链接、公式及 Markdown 结构，并沿用官方语言设置和 `dsh-auxiliary` 的模型选择。
@@ -23,7 +23,7 @@
 
 ## 安装
 
-在 DSH `0.2.3-alpha.2` 中先启用官方思考翻译，再安装 loader 和本插件的开发版：
+先启用与宿主同版本的官方思考翻译，再安装 loader 和本插件的开发版。以下以 DSH `0.2.3-alpha.2` 为例：
 
 ```sh
 dsh plugin --profile web add "@dsh-plugin/dsh-loader@next"

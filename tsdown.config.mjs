@@ -1,4 +1,4 @@
-const external = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@dsh-plugin/dsh-loader/client'];
+const external = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'];
 export default {
   entry: { client: 'src/client/index.tsx' },
   outDir: 'lib',
@@ -11,7 +11,7 @@ export default {
   deps: {
     neverBundle: external,
     alwaysBundle: id => external.includes(id) ? undefined : true,
-    onlyBundle: [/^(?:mdast-|micromark|unist-|character-entities|decode-named-character-reference|ccount|devlop|escape-string-regexp)/]
+    onlyBundle: false
   },
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   outputOptions: {

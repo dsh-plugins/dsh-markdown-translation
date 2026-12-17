@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Button } from '@dsh-plugin/dsh-loader/client';
 import { TranslationFlow, type TranslationOptions, type TranslationState } from '../translation.js';
 import type { Environment } from './environment.js';
 
@@ -16,6 +15,24 @@ export interface TranslationBodyProps {
   environment: Environment;
 }
 
+function GhostButton({ onClick, children }: { onClick(): void; children: ReactNode }): ReactNode {
+  return <button
+    type="button"
+    onClick={onClick}
+    style={{
+      background: 'transparent',
+      border: '1px solid var(--dsh-border-subtle, var(--color-border-2, currentColor))',
+      borderRadius: 6,
+      color: 'inherit',
+      cursor: 'pointer',
+      fontSize: 12,
+      lineHeight: '20px',
+      padding: '1px 8px',
+      opacity: 0.85,
+    }}
+  >{children}</button>;
+}
+
 /** 译文与原文使用同一官方 Markdown 工厂，失败只影响对应的片段。 */
 export function TranslationBody(props: TranslationBodyProps): ReactNode {
   const { text, running, sessionId, translate, t, environment } = props;
@@ -28,8 +45,8 @@ export function TranslationBody(props: TranslationBodyProps): ReactNode {
   const scope = JSON.stringify([routeKey, maxTextChars, settings.autoRetry, settings.ready]);
   const [state, setState] = useState<TranslationState & { scope: string }>({ source: text, text, pending: false, failed: 0, scope });
   const [original, setOriginal] = useState(false);
-  const flow = useRef<TranslationFlow>();
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const flow = useRef<TranslationFlow | undefined>(undefined);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const latest = useRef({ text, running });
   latest.current = { text, running };
   useEffect(() => {
@@ -67,10 +84,10 @@ export function TranslationBody(props: TranslationBodyProps): ReactNode {
     data-translation-state={settings.error || failed ? 'failed' : pending ? 'pending' : 'ready'}
     data-translation-view={original ? 'original' : 'translated'}>
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
-      <Button small variant="ghost" onClick={() => { setOriginal(value => !value); }}>{t(original ? 'translation' : 'original')}</Button>
+      <GhostButton onClick={() => { setOriginal(value => !value); }}>{t(original ? 'translation' : 'original')}</GhostButton>
       {pending && <span role="status" style={{ opacity: 0.65, fontSize: 12 }}>{t('translating')}</span>}
       {status && <><span role="status" style={{ opacity: 0.7, fontSize: 12 }}>{status}</span>
-        <Button small variant="ghost" onClick={() => { if (settings.error) { environment.refresh(); } else { flow.current?.retry(); } }}>{t('retry')}</Button></>}
+        <GhostButton onClick={() => { if (settings.error) { environment.refresh(); } else { flow.current?.retry(); } }}>{t('retry')}</GhostButton></>}
     </div>
     {props.renderFactorySlot('conversation.chat.reasoning.content', { text: original ? text : displayed, running, labels })}
   </div>;

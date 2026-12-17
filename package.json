@@ -56,21 +56,19 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@dsh-plugin/dsh-loader"
-      ],
-      "external": [
-        "@dsh-plugin/dsh-loader/client"
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
       ]
     }
   },
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.2-alpha.3 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.3"
   },
   "peerDependencies": {
-    "@dsh-plugin/dsh-loader": "^2.0.0-dev.45572825995"
+    "@deepseek-ai/cordis": "^4.2.1"
   },
   "dependencies": {
+    "@dsh-plugin/dsh-config-api": "^0.1.1",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-math": "^3.0.0",
@@ -78,13 +76,14 @@
     "micromark-extension-math": "^3.1.0"
   },
   "devDependencies": {
-    "@dsh-plugin/dsh-loader": "2.0.0-dev.45572825995",
+    "@deepseek-ai/cordis": "4.2.1",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24.13.3",
-    "@types/react": "^18.3.31",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "playwright-core": "^1.65.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "^0.22.14",
     "typescript": "^5.9.3"
   },

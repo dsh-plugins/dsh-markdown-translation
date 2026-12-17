@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react';
-import { UI_SERVICE, type DshLoaderUi } from '@dsh-plugin/dsh-loader/client';
+import { mountPluginConfig } from '@dsh-plugin/dsh-config-api/client';
 import { createEnvironment } from './environment.js';
 import { TranslationBody, type TranslationBodyProps } from './TranslationBody.js';
 
 export const name = '@dsh-plugin/dsh-markdown-translation';
-export const inject = [UI_SERVICE, 'slots'];
+export const inject = ['slots'];
 const bodySlot = 'conversation.chat.reasoning.body';
 const officialTranslation = '@deepseek-ai/dsh-experimental-client-ui-cot-translation';
 
@@ -22,8 +22,8 @@ interface Slots {
   register(options: { name: string; priority: number; registrant: string; locale?: string; inject: NonNullable<Entry['inject']> }, component: ComponentType<Omit<TranslationBodyProps, 'environment'>>): () => void;
 }
 interface ClientContext {
-  dshLoaderUi: DshLoaderUi;
   slots: Slots;
+  get?(key: string): unknown;
   effect(effect: () => (() => void)): unknown;
   logger: { warn(message: string): void };
 }
@@ -31,6 +31,15 @@ interface ClientContext {
 /** 使用公开插槽覆盖官方正文，保留官方注入回调及其宿主模型路由。 */
 export function apply(ctx: ClientContext): void {
   const { slots } = ctx;
+  const clientCtx: Parameters<typeof mountPluginConfig>[0] = {
+    slots: slots as unknown as Parameters<typeof mountPluginConfig>[0]['slots'],
+    get: key => ctx.get?.(key) ?? (key === 'slots' ? slots : undefined),
+    effect: fn => ctx.effect(() => fn() ?? (() => {})),
+  };
+  mountPluginConfig(clientCtx, {
+    id: 'dsh-markdown-translation',
+    packageName: name,
+  });
   ctx.effect(() => {
     const environment = createEnvironment(message => { ctx.logger.warn(message); });
     const offSlot = slots.inject(bodySlot, () => {

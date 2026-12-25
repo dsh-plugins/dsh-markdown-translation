@@ -2,10 +2,10 @@
   <img src="icon.svg" width="80" height="80" alt="思考翻译格式增强">
   <h1>DSH Markdown Translation</h1>
   <p><strong>保护思考翻译的 Markdown 格式，按稳定短句增量显示译文。</strong></p>
-  <p>支持 DSH 0.2.2-alpha.3 起的 0.2.2 系列及 0.2.3-alpha.2 · 使用 dsh-loader 2.0</p>
+  <p>支持 DSH ^0.4.0-alpha.1 · 使用 @dsh-plugin/dsh-config-api</p>
 </div>
 
-`@dsh-plugin/dsh-markdown-translation` 增强官方思考翻译，保留行内代码、链接、公式及 Markdown 结构，并沿用官方语言设置和 `dsh-auxiliary` 的模型选择。
+`@dsh-plugin/dsh-markdown-translation` 增强官方思考翻译，保留行内代码、链接、公式及 Markdown 结构，并沿用官方语言设置与 DSH `0.4.0-alpha.1` 官方辅助模型配置。
 
 ![官方思考区中的增量译文](docs/translation.png)
 
@@ -18,16 +18,15 @@
 | 流式翻译 | 思考生成期间串行翻译稳定短句，合并可发送片段；尚未闭合的语法显示原文。 |
 | 格式校验 | 校验标记身份、数量、配对、嵌套关系，以及片段拼接后的 Markdown 结构。 |
 | 失败处理 | 格式失败默认自动重试一次，再次失败保留对应片段原文；界面提供手动重试。网络错误直接保留原文。 |
-| 模型兼容 | 调用官方翻译回调，兼容 Bing、Google、官方模型及辅助模型路由。 |
+| 模型兼容 | 调用官方翻译回调，兼容 Bing、Google 与官方辅助模型设置（`auxiliary-model-translation`）。 |
 | 生命周期 | 原文改写、语言或模型切换时取消旧任务；关闭插件恢复官方组件。 |
 
 ## 安装
 
-先启用与宿主同版本的官方思考翻译，再安装 loader 和本插件的开发版。以下以 DSH `0.2.3-alpha.2` 为例：
+先启用与宿主同版本的官方思考翻译，再安装本插件。以下以 DSH `0.4.0-alpha.1` 为例：
 
 ```sh
-dsh plugin --profile web add "@dsh-plugin/dsh-loader@next"
-dsh plugin --profile web add "@deepseek-ai/dsh-experimental-cot-translation-bundle@0.2.3-alpha.2"
+dsh plugin --profile web add "@deepseek-ai/dsh-experimental-cot-translation-bundle@0.4.0-alpha.1"
 dsh plugin --profile web add "@dsh-plugin/dsh-markdown-translation@next"
 ```
 
@@ -35,7 +34,7 @@ dsh plugin --profile web add "@dsh-plugin/dsh-markdown-translation@next"
 
 打开对话中的思考区即可看到译文，点击“查看原文”切换。官方翻译未启用时，增强组件等待官方条目注册。
 
-语言和翻译服务仍在官方翻译插件中设置。使用 `dsh-auxiliary` 时，在辅助插件中启用翻译模型选择，并将官方翻译服务设为 `deepseek-official`。辅助插件未启用时，官方模型照常工作。
+语言、翻译服务与思考翻译模型均在 DSH 官方设置中配置（`auxiliary-model-translation`）。不再依赖 `dsh-auxiliary` 或 `dsh-loader`。
 
 本插件仅新增一个设置：**格式校验失败自动重试一次**，默认开启。重试可能增加一次翻译调用。
 

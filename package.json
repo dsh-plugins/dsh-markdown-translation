@@ -62,10 +62,10 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1"
+    "@deepseek-ai/cordis": "^4.2.2-alpha.3"
   },
   "dependencies": {
     "@dsh-plugin/dsh-config-api": "^0.1.1",
@@ -76,7 +76,7 @@
     "micromark-extension-math": "^3.1.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/cordis": "4.2.2-alpha.3",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24.13.3",
     "@types/react": "^19.0.0",

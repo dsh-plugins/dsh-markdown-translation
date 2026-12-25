@@ -16,7 +16,6 @@ export function createEnvironment(warn: (message: string) => void): Environment 
     signal: AbortSignal.any([lifetime.signal, ...(init.signal ? [init.signal] : [])]),
   });
   const ownClient = createConfigClient(fetchImpl, url => new EventSource(url), defaultConfigRoutePrefix('dsh-markdown-translation'));
-  const auxClient = createConfigClient(fetchImpl, url => new EventSource(url), defaultConfigRoutePrefix('dsh-auxiliary'));
   let snapshot: Preferences = { ready: false, error: false, autoRetry: true, routeKey: '' };
   const listeners = new Set<() => void>();
   let revision = 0, reading = false;
@@ -36,14 +35,13 @@ export function createEnvironment(warn: (message: string) => void): Environment 
           if (observed === revision) { return; }
           continue;
         }
-        const auxiliary = await auxClient.read('dsh-auxiliary').catch(() => undefined);
         if (lifetime.signal.aborted) { return; }
         if (observed !== revision) { continue; }
         publish({
           ready: true,
           error: false,
           autoRetry: own.value.autoRetry !== false,
-          routeKey: JSON.stringify(auxiliary?.value.translation ?? null),
+          routeKey: '',
         });
         return;
       }
@@ -55,8 +53,6 @@ export function createEnvironment(warn: (message: string) => void): Environment 
     void read();
   };
   const unsubscribeOwn = ownClient.subscribe(refresh);
-  let unsubscribeAux = (): void => {};
-  try { unsubscribeAux = auxClient.subscribe(refresh); } catch {}
   refresh();
   const cache = new Map<string, string>();
   return {
@@ -66,9 +62,7 @@ export function createEnvironment(warn: (message: string) => void): Environment 
     dispose() {
       lifetime.abort();
       unsubscribeOwn();
-      unsubscribeAux();
       ownClient.dispose();
-      auxClient.dispose();
       listeners.clear();
       cache.clear();
     }
